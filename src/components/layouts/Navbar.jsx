@@ -1,14 +1,27 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NavBarButton } from '../ui/Button'
 import { ScrollSmoother } from 'gsap/ScrollSmoother';
+import { ArrowUpRight } from 'lucide-react'; 
+
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(()=>{
+    const smoother = ScrollSmoother.get();
+    smoother?.paused(isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : ''
+
+    return () =>{
+      smoother?.paused(false);
+      document.body.style.overflow = ''
+    }
+  }, [isOpen])
 
   const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Progetti', href: '#projects' },
-    { name: 'Contatti', href: '#contact' },
+    { name: 'About', href: '#about', number: '01' },
+    { name: 'Progetti', href: '#projects', number: '02' },
+    { name: 'Contatti', href: '#contact', number: '03' },
   ]
 
   const HandleClick = (event, target) =>{
@@ -20,7 +33,7 @@ export default function Navbar() {
   }
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-20 grid grid-cols-[1fr_auto_1fr] items-center h-19 p-[0_clamp(24px,4.2vw,72px)] bg-white border-b border-b-black" data-lag="0">
+    <header className="fixed top-0 left-0 right-0 z-20 grid md:grid-cols-[1fr_auto_1fr] items-center h-19 p-[0_clamp(24px,4.2vw,72px)] bg-white border-b border-b-black grid-cols-2" data-lag="0">
       <div>  
         
         {/* LOGO / NOME */}
@@ -51,41 +64,44 @@ export default function Navbar() {
           <NavBarButton reference={"#contact"} contenuto={"Scrivimi"} />
         </div>
         {/* BOTTONE HAMBURGER MOBILE */}
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden text-slate-300 hover:text-white p-2 focus:outline-none"
-          aria-label="Toggle Menu"
-        >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            {isOpen ? (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            ) : (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            )}
-          </svg>
-        </button>
+        <div className='md:hidden flex justify-end items-center'>
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="md:hidden text-slate-950 hover:text-(--violet) p-2 focus:outline-none"
+            aria-label="Toggle Menu"
+          >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              {isOpen ? (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              ) : (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              )}
+            </svg>
+          </button>
+        </div>
       
 
       {/* MENU DROPDOWN MOBILE */}
       {isOpen && (
-        <div className="md:hidden bg-slate-900 border-b border-slate-800 px-6 py-4 flex flex-col gap-4 animate-in slide-in-from-top-2">
+        <div className={`md:hidden bg-(--violet) border-b p-[38px_24px_28px] flex flex-col gap-4 transition-opacity duration-300 ease-in fixed z-999 top-19 left-0 right-0 bottom-0 overflow-y-auto
+        ${isOpen ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
+          <span className='pb-4.5 border-b border-b-[rgb(255,255,255/45%)] text-[10px] tracking-widest uppercase text-white'>navigazione</span>
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
               onClick={() => setIsOpen(false)}
-              className="text-slate-300 hover:text-cyan-400 font-medium transition py-1"
+              className="grid grid-cols-[35px_1fr_auto] items-center p-[20px_0] border-b border-b-[rgb(255,255,255/45%)] text-[clamp(32px,10vw,50px)] font-medium tracking-[-0.055em] text-white"
             >
+              <span className='self-start pt-1.5 text-[9px] tracking-widest'>{link.number}</span>
               {link.name}
+              <ArrowUpRight className='w-6.25 h-6.25'/>
             </a>
           ))}
-          <a
-            href="#contact"
-            onClick={() => setIsOpen(false)}
-            className="text-center px-4 py-2 text-sm font-semibold text-slate-950 bg-cyan-400 hover:bg-cyan-300 rounded-lg transition mt-2"
-          >
-            Lavoriamo insieme
-          </a>
+          <div className='flex justify-between mt-auto text-[9px] tracking-[0.08em] uppercase text-white'>
+            <span>Full-stack developer</span>
+            <span>Italia · 2026</span>
+          </div>
         </div>
       )}
     </header>

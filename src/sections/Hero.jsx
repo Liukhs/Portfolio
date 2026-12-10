@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { useRef } from "react";
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
+import { ScrollSmoother } from "gsap/ScrollSmoother";
 
 gsap.registerPlugin(useGSAP);
 
@@ -16,6 +17,14 @@ const links = [
 export default function Hero(){
 
     const container = useRef(null);
+
+    const HandleClick = (event, target) =>{
+        const smoother = ScrollSmoother.get();
+        if(!smoother) return;
+
+        event.preventDefault();
+        smoother.scrollTo(target, true)
+    }
 
     useGSAP(()=>{
         gsap.from('.hero-item', {
@@ -69,7 +78,7 @@ export default function Hero(){
                                 </div>
                             </div>
                         </div>
-                        <div className="flex flex-col items-end justify-start mt-2">
+                        <div className="flex flex-col md:items-end justify-start mt-2 sm:items-center">
                                 <aside className="relative grid grid-rows-[auto_1fr_auto]
                             min-h-67.5 overflow-hidden 
                             border border-[#c7c6c2] rounded-[18px]
@@ -118,7 +127,8 @@ export default function Hero(){
                                     <a href={link.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-black">{link.nome} <ArrowUpRight height={18}/></a>
                                 ))}
                             </div>
-                            <a href="#projects" className="flex items-center gap-3.5 text-[10px] tracking-[0.08em] uppercase">
+                            <a href="#projects" className="flex items-center gap-3.5 text-[10px] tracking-[0.08em] uppercase"
+                            onClick={(event) => HandleClick(event, '#projects')}>
                                 <span>Scopri i progetti</span>
                                 <i className="relative block w-9 h-9 border border-(--line) rounded-[50%]
                                 before:absolute before:content-[''] before:top-2.5 before:left-4.25 before:w-px before:h-3.25 before:bg-(--ink)
