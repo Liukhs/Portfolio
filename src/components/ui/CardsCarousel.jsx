@@ -40,15 +40,15 @@ export default function CardsCarousel({children, classname}){
                 tabIndex={0}
                 role="region"
                 aria-label="Carosello-immagini"
-                className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand [&::-webkit-scrollbar]:hidden relative"
+                className="flex snap-x snap-mandatory gap-6 overflow-x-auto [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand [&::-webkit-scrollbar]:hidden relative h-full rounded-4xl"
                 >
                     {Array.isArray(children)
                         ? children.map((child, i) =>(
-                            <div key={i} className="shrink-0 snap-start w-full">
+                            <div key={i} className="shrink-0 snap-start w-full h-full">
                                 {child}
                             </div>
                         ))
-                        : <div className="shrink-0 snap-start w-full">{children}</div>
+                        : <div className="shrink-0 snap-start w-full h-full">{children}</div>
                     }
             </div>
             <button
